@@ -350,6 +350,22 @@ def test_progress_bar_update_min_steps(runner):
     assert bar.pos == 5
 
 
+def test_progress_bar_show_pos_with_update_min_steps():
+    """show_pos should display the full count at the end of iteration
+    even when update_min_steps does not evenly divide the length."""
+    from click._termui_impl import ProgressBar
+
+    bar = ProgressBar(iter(range(20)), length=20, update_min_steps=7)
+    bar.entered = True
+    bar._is_atty = True  # force the update path
+
+    for _ in bar.generator():
+        pass
+
+    assert bar.pos == 20
+    assert bar.format_pos() == "20/20"
+
+
 @pytest.mark.parametrize("key_char", ("h", "H", "é", "À", " ", "字", "àH", "àR"))
 @pytest.mark.parametrize("echo", [True, False])
 @pytest.mark.skipif(not WIN, reason="Tests user-input using the msvcrt module.")
