@@ -2,6 +2,10 @@
 
 Unreleased
 
+- `ProgressBar.finish` flushes any accumulated steps that have not yet
+  been committed, so `show_pos` displays the correct final count when
+  `update_min_steps` does not evenly divide the total length.
+  {issue}`3571` {pr}`XXXX`
 - Supported versions of Windows enable ANSI terminal styles by default.
   Colorama is no longer a dependency and is not used. {issue}`2986` {pr}`3505`
 - {class}`Argument` accepts a `help` parameter, and help output includes
